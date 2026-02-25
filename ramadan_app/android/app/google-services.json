@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "808728654921",
+    "project_id": "ramadan-app-df1ea",
+    "storage_bucket": "ramadan-app-df1ea.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:808728654921:android:ab057109ca6418944dbb98",
+        "android_client_info": {
+          "package_name": "com.example.ramadan_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhAk5-gFDVSFxNvACFnVTiQj20W1omoTE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
