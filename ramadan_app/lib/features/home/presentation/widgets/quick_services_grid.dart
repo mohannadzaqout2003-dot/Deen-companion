@@ -10,18 +10,52 @@ class QuickServicesGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, c) {
-        final isSmall = c.maxWidth < 380;
-        final crossAxisCount = isSmall ? 3 : 4;
+        final w = c.maxWidth;
+
+        final crossAxisCount = w < 380 ? 3 : 4;
+        final spacing = w < 380 ? 10.0 : 12.0;
 
         const items = <_ServiceItemData>[
-          _ServiceItemData(title: 'القرآن', icon: Icons.menu_book_rounded, keyOrRoute: 'tab:quran'),
-          _ServiceItemData(title: 'الأذكار', icon: Icons.auto_awesome_rounded, keyOrRoute: 'tab:athkar'),
-          _ServiceItemData(title: 'التسبيح', icon: Icons.fingerprint_rounded, keyOrRoute: '/tasbih'),
-          _ServiceItemData(title: 'أدعية', icon: Icons.favorite_rounded, keyOrRoute: '/dua'),
-          _ServiceItemData(title: 'الصلاة', icon: Icons.mosque_rounded, keyOrRoute: '/prayer'),
-          _ServiceItemData(title: 'إمساكية', icon: Icons.calendar_month_rounded, keyOrRoute: '/calendar'),
-          _ServiceItemData(title: 'زكاة', icon: Icons.payments_rounded, keyOrRoute: '/zakat'),
-          _ServiceItemData(title: 'صدقة', icon: Icons.volunteer_activism_rounded, keyOrRoute: '/sadaqa'),
+          _ServiceItemData(
+            title: 'القرآن',
+            icon: Icons.menu_book_rounded,
+            keyOrRoute: 'tab:quran',
+          ),
+          _ServiceItemData(
+            title: 'الأذكار',
+            icon: Icons.auto_awesome_rounded,
+            keyOrRoute: 'tab:athkar',
+          ),
+          _ServiceItemData(
+            title: 'التسبيح',
+            icon: Icons.fingerprint_rounded,
+            keyOrRoute: '/tasbih',
+          ),
+          _ServiceItemData(
+            title: 'أدعية',
+            icon: Icons.favorite_rounded,
+            keyOrRoute: '/dua',
+          ),
+          _ServiceItemData(
+            title: 'الصلاة',
+            icon: Icons.mosque_rounded,
+            keyOrRoute: '/prayer',
+          ),
+          _ServiceItemData(
+            title: 'إمساكية',
+            icon: Icons.calendar_month_rounded,
+            keyOrRoute: '/calendar',
+          ),
+          _ServiceItemData(
+            title: 'زكاة',
+            icon: Icons.payments_rounded,
+            keyOrRoute: '/zakat',
+          ),
+          _ServiceItemData(
+            title: 'صدقة',
+            icon: Icons.volunteer_activism_rounded,
+            keyOrRoute: '/sadaqa',
+          ),
         ];
 
         return GridView.builder(
@@ -30,9 +64,9 @@ class QuickServicesGrid extends StatelessWidget {
           itemCount: items.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.03,
+            mainAxisSpacing: spacing,
+            crossAxisSpacing: spacing,
+            childAspectRatio: 1.02,
           ),
           itemBuilder: (context, i) {
             final item = items[i];
@@ -40,6 +74,11 @@ class QuickServicesGrid extends StatelessWidget {
               title: item.title,
               icon: item.icon,
               onTap: () => onOpen(item.keyOrRoute),
+              // ✅ ألوان جديدة للـ ServiceCard (لازم نعدل ServiceCard شوي تحت)
+              bgColor: const Color(0xFFFBFAF7),
+              iconBg: const Color(0xFFD6B35A),
+              iconColor: const Color(0xFF0B2A3A),
+              textColor: const Color(0xFF102A33),
             );
           },
         );

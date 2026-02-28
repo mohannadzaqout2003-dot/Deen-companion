@@ -22,14 +22,18 @@ Future<PrayerDayModel> fetchTodayByCity({
     'method': method.toString(),
   });
 
-  final res = await _client.get(uri);
-  if (res.statusCode != 200) {
-    throw Exception('Prayer API failed: ${res.statusCode}');
+  int retries = 3; // عدد مرات المحاولة
+  while (retries > 0) {
+    final res = await _client.get(uri);
+    if (res.statusCode == 200) {
+      final body = jsonDecode(res.body) as Map<String, dynamic>;
+      final data = body['data'] as Map<String, dynamic>;
+      return PrayerDayModel.fromAladhanJson(data);
+    }
+    retries--;
+    await Future.delayed(Duration(seconds: 2));  // الانتظار لفترة قصيرة
   }
-
-  final body = jsonDecode(res.body) as Map<String, dynamic>;
-  final data = body['data'] as Map<String, dynamic>;
-  return PrayerDayModel.fromAladhanJson(data);
+  throw Exception('Prayer API failed after 3 retries');
 }
   // تقويم ميلادي (calendarByCity)
   Future<PrayerDayModel> fetchTodayByCoordinates({

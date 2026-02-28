@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'time_chip.dart';
+import 'package:ramadan_app/features/home/presentation/widgets/live_clock_text.dart';
 
 class TodayHeroCard extends StatelessWidget {
-  final double height;
   final String fajrTime;
   final String maghribTime;
   final String remainingLabel;
@@ -11,7 +10,6 @@ class TodayHeroCard extends StatelessWidget {
 
   const TodayHeroCard({
     super.key,
-    required this.height,
     required this.fajrTime,
     required this.maghribTime,
     required this.remainingLabel,
@@ -21,22 +19,20 @@ class TodayHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardHeight = (height * 0.21).clamp(155, 195);
-
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(20),
-        child: Ink(
-          height: cardHeight.toDouble(),
+        child: Container(
+          height: 280,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Colors.blue.shade900, Colors.blue.shade700],
+              colors: [Colors.blue.shade800, Colors.blue.shade600],
             ),
           ),
           child: Column(
@@ -51,12 +47,15 @@ class TodayHeroCard extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w900,
-                      fontSize: 16,
+                      fontSize: 18,
                     ),
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(.14),
                       borderRadius: BorderRadius.circular(999),
@@ -71,11 +70,11 @@ class TodayHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const Spacer(),
+              SizedBox(height: 10),
               Row(
                 children: [
                   Expanded(
-                    child: TimeChip(
+                    child: _TimeChip(
                       label: 'الفجر',
                       time: fajrTime,
                       icon: Icons.nights_stay_rounded,
@@ -83,7 +82,7 @@ class TodayHeroCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: TimeChip(
+                    child: _TimeChip(
                       label: 'المغرب',
                       time: maghribTime,
                       icon: Icons.wb_sunny_rounded,
@@ -112,9 +111,47 @@ class TodayHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 10),
+              const LiveClockText(), // إضافة الساعة الحية
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TimeChip extends StatelessWidget {
+  final String label;
+  final String time;
+  final IconData icon;
+
+  const _TimeChip({
+    required this.label,
+    required this.time,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.12),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: Colors.white, size: 28),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white, fontSize: 14),
+          ),
+          const SizedBox(height: 4),
+          Text(time, style: const TextStyle(color: Colors.white, fontSize: 16)),
+        ],
       ),
     );
   }

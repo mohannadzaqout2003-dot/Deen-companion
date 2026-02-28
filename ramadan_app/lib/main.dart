@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:ramadan_app/auth_wrapper.dart';
 import 'package:ramadan_app/features/athkar/presentation/screen/athkar_tab.dart';
@@ -28,6 +29,9 @@ import 'package:ramadan_app/features/tracker/presentation/bloc/tracker_event.dar
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await initializeDateFormatting('en'); // للـ AM/PM
+  await initializeDateFormatting('ar');
+
   runApp(const MyApp());
 }
 
@@ -39,7 +43,25 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Ramadan App',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF6F8FB),
+        primaryColor: const Color(0xFF0F4C81),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF0F4C81),
+          primary: const Color(0xFF0F4C81),
+          secondary: const Color(0xFFC8A951),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          elevation: 0,
+          iconTheme: IconThemeData(color: Color(0xFF0F4C81)),
+          titleTextStyle: TextStyle(
+            color: Color(0xFF0F4C81),
+            fontWeight: FontWeight.w900,
+            fontSize: 18,
+          ),
+        ),
+      ),
 
       // تغيير initialRoute واستخدام AuthWrapper
       home: const AuthWrapper(),

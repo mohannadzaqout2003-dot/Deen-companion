@@ -19,7 +19,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
 
   final Map<int, Future<List<PageAyah>>> _pageCache = {};
 
-  bool _locating = true; 
+  bool _locating = true;
   int _currentPage = 1;
 
   final bool _enablePageTurnEffect = true;
@@ -41,7 +41,10 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
     required int endPage,
     required int targetAyah,
   }) async {
-    for (int p = startPage; p <= endPage; p++) {
+    final minPage = startPage < endPage ? startPage : endPage;
+    final maxPage = startPage < endPage ? endPage : startPage;
+
+    for (int p = minPage; p <= maxPage; p++) {
       final ayahs = await _loadPage(p);
       final found = ayahs.any(
         (a) => a.surahNumber == surahNumber && a.numberInSurah == targetAyah,
@@ -69,9 +72,12 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       targetAyah = qState.lastAyah;
     }
 
+    final minPage = startPage < endPage ? startPage : endPage;
+    final maxPage = startPage < endPage ? endPage : startPage;
+
     if (targetAyah == null) {
       setState(() {
-        _currentPage = startPage;
+        _currentPage = minPage;
         _locating = false;
       });
       return;
@@ -84,8 +90,11 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
       targetAyah: targetAyah,
     );
 
-    final targetPage = page ?? startPage;
-    final targetIndex = (targetPage - startPage).clamp(0, endPage - startPage);
+    final targetPage = (page ?? minPage).clamp(minPage, maxPage);
+
+    final pageCount = (maxPage - minPage) + 1;
+
+    final targetIndex = (targetPage - minPage).clamp(0, pageCount - 1);
 
     if (!mounted) return;
 
@@ -158,7 +167,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                   Expanded(
                     child: PageView.builder(
                       controller: _pageController,
-                      itemCount: totalPages,
+                      itemCount: endPage - startPage + 1,
                       onPageChanged: (i) {
                         setState(() => _currentPage = startPage + i);
                       },
@@ -202,7 +211,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'تم حفظ آخر قراءة: $nameAr - آية $ayahNumber ✅',
+                                      'تم حفظ آخر قراءة: $nameAr - آية $ayahNumber',
                                     ),
                                   ),
                                 );
@@ -211,7 +220,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                           },
                         );
 
-                        // ✅ تأثير تقليب صفحات (3D)
                         if (!_enablePageTurnEffect) return pageWidget;
 
                         return AnimatedBuilder(
@@ -226,8 +234,7 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                               value = (page - i).clamp(-1.0, 1.0);
                             }
 
-                            // value: 0 = الصفحة الحالية، 1/-1 = صفحات جانبية
-                            final angle = value * 0.6; // شدّة التقليب
+                            final angle = value * 0.6;
                             final transform = Matrix4.identity()
                               ..setEntry(3, 2, 0.0012)
                               ..rotateY(angle);
@@ -248,7 +255,6 @@ class _SurahReaderScreenState extends State<SurahReaderScreen> {
                 ],
               ),
 
-              // ✅ Overlay أثناء تحديد الصفحة المناسبة
               if (_locating)
                 Container(
                   color: Colors.black.withOpacity(.08),
