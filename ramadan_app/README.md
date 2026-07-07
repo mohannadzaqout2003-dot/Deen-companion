@@ -3,7 +3,7 @@
 A modern Flutter application designed to help users stay connected with their daily spiritual routine during Ramadan. The app offers a beautiful Arabic-first experience with essential Islamic tools such as Quran reading, Athkar, Tasbih, Dua, prayer guidance, Ramadan calendar, Zakat, and Sadaqah.
 
 <p align="center">
-  <img src="https://via.placeholder.com/1200x600.png?text=Ramadan+App+Preview" alt="Ramadan App Preview" width="100%" />
+  <img src="https://raw.githubusercontent.com/mohanad-2003/Deen-companion/main/assets/images/splash.png" alt="Ramadan App Splash" width="100%" />
 </p>
 
 ## ✨ Features
@@ -17,13 +17,13 @@ A modern Flutter application designed to help users stay connected with their da
 - Firebase-based authentication and data storage
 - Smooth and lightweight Flutter experience
 
-## 📸 App Screenshots
+## 📸 App Preview
 
-Add your app screenshots in the images folder and reference them below:
+The following images are currently available in the project assets and can be used as a quick visual preview:
 
 <p align="center">
-  <img src="assets/images/screenshot1.png" alt="Home Screen" width="45%" />
-  <img src="assets/images/screenshot2.png" alt="Quran Screen" width="45%" />
+  <img src="https://raw.githubusercontent.com/mohanad-2003/Deen-companion/main/assets/images/splash.png" alt="App Splash Screen" width="48%" />
+  <img src="https://raw.githubusercontent.com/mohanad-2003/Deen-companion/main/assets/images/ramadan_lantern.jpg" alt="Ramadan Lantern Illustration" width="48%" />
 </p>
 
 ## 🛠️ Tech Stack
@@ -51,8 +51,8 @@ Make sure you have the following installed:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/your-username/ramadan-app.git
-   cd ramadan-app
+   git clone https://github.com/mohanad-2003/Deen-companion.git
+   cd Deen-companion
    ```
 
 2. Install dependencies:
