@@ -1,81 +1,95 @@
 # Ramadan App
 
-تطبيق Flutter عربي مصمم لمساعدة المستخدمين خلال شهر رمضان على متابعة الأنشطة الإسلامية اليومية بسهولة وسلاسة. يقدم التطبيق مجموعة من الخدمات مثل قراءة القرآن، الأذكار، التسبيح، الأدعية، الصلاة، الإمساكية، الزكاة، والصدقة، مع واجهة بسيطة ومريحة.
+A modern Flutter application designed to help users stay connected with their daily spiritual routine during Ramadan. The app offers a beautiful Arabic-first experience with essential Islamic tools such as Quran reading, Athkar, Tasbih, Dua, prayer guidance, Ramadan calendar, Zakat, and Sadaqah.
 
-## المميزات
+<p align="center">
+  <img src="https://via.placeholder.com/1200x600.png?text=Ramadan+App+Preview" alt="Ramadan App Preview" width="100%" />
+</p>
 
-- واجهة عربية حديثة وسهلة الاستخدام
-- قسم القرآن مع قراءة السور
-- الأذكار اليومية والأدعية
-- عداد تسبيح مخصص
-- معلومات الصلاة والامساكية
-- دعم تسجيل الدخول والتسجيل عبر Firebase
-- حفظ التقدم والبيانات الخاصة بالمستخدم
+## ✨ Features
 
-## التقنيات المستخدمة
+- Modern Arabic-friendly user interface
+- Quran reading and browsing experience
+- Daily Athkar and Dua sections
+- Interactive Tasbih counter
+- Prayer and Ramadan calendar information
+- Zakat and Sadaqah tools
+- Firebase-based authentication and data storage
+- Smooth and lightweight Flutter experience
+
+## 📸 App Screenshots
+
+Add your app screenshots in the images folder and reference them below:
+
+<p align="center">
+  <img src="assets/images/screenshot1.png" alt="Home Screen" width="45%" />
+  <img src="assets/images/screenshot2.png" alt="Quran Screen" width="45%" />
+</p>
+
+## 🛠️ Tech Stack
 
 - Flutter
 - Dart
-- Firebase Auth
+- Firebase Authentication
 - Cloud Firestore
 - Flutter BLoC
 - SharedPreferences
 - Lottie
 - Intl
 
-## المتطلبات
+## ✅ Prerequisites
 
-قبل البدء، تأكد من تثبيت ما يلي:
+Make sure you have the following installed:
 
-- Flutter SDK 3.10.3 أو أعلى
+- Flutter SDK 3.10.3 or higher
 - Dart SDK
-- Android Studio أو VS Code مع امتداد Flutter
-- حساب Firebase جاهز
+- Android Studio or VS Code with Flutter support
+- Firebase project configured
 
-## التثبيت والتشغيل
+## ▶️ Installation
 
-1. استنساخ المشروع:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/your-username/ramadan-app.git
    cd ramadan-app
    ```
 
-2. تثبيت الحزم:
+2. Install dependencies:
 
    ```bash
    flutter pub get
    ```
 
-3. تشغيل التطبيق:
+3. Run the app:
 
    ```bash
    flutter run
    ```
 
-## الإعداد الخاص بـ Firebase
+## 🔥 Firebase Setup
 
-هذا المشروع يستخدم Firebase للتسجيل وتخزين البيانات. إذا كنت تريد تشغيله مع حساب Firebase خاص بك:
+This project uses Firebase for authentication and data storage. To use it with your own Firebase project:
 
-1. أنشئ مشروع Firebase جديد
-2. شغّل الأمر:
+1. Create a new Firebase project
+2. Run:
 
    ```bash
    flutterfire configure
    ```
 
-3. تأكد من وجود ملفات الإعداد الخاصة بـ Firebase داخل المشروع
+3. Ensure the generated Firebase configuration files are included in the project
 
-## بنية المشروع
+## 📁 Project Structure
 
-- lib/main.dart: نقطة البداية للتطبيق
-- lib/features: includes features such as auth, quran, athkar, prayer, tracker, and home
-- assets: الصور والرسوم المتحركة والملفات الثابتة
+- lib/main.dart — App entry point
+- lib/features — Main app modules such as auth, Quran, Athkar, prayer, tracker, and home
+- assets — Images, animations, and static resources
 
-## المساهمة
+## 🤝 Contributing
 
-إذا رغبت في المساهمة في المشروع، يمكنك فتح Pull Request أو الإبلاغ عن المشكلة عبر Issues.
+Contributions are welcome. Feel free to open an issue or submit a pull request.
 
-## الترخيص
+## 📄 License
 
-هذا المشروع مفتوح المصدر ومتاح للاستخدام وفق بنود الترخيص المناسبة.
+This project is open-source and available for use under the appropriate license terms.
