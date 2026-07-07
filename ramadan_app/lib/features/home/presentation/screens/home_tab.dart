@@ -109,8 +109,6 @@ class HomeTab extends StatelessWidget {
 
                     const SizedBox(height: 18),
 
-                    const SizedBox(height: 18),
-
                     SectionTitle(
                       title: 'خدمات رمضان',
                       actionText: 'عرض الكل',

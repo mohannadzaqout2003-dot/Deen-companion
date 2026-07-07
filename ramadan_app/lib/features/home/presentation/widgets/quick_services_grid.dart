@@ -74,7 +74,6 @@ class QuickServicesGrid extends StatelessWidget {
               title: item.title,
               icon: item.icon,
               onTap: () => onOpen(item.keyOrRoute),
-              // ✅ ألوان جديدة للـ ServiceCard (لازم نعدل ServiceCard شوي تحت)
               bgColor: const Color(0xFFFBFAF7),
               iconBg: const Color(0xFFD6B35A),
               iconColor: const Color(0xFF0B2A3A),

@@ -42,7 +42,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-
       _showError(_mapAuthError(e));
     } catch (_) {
       if (!mounted) return;
@@ -104,7 +103,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 child: Column(
                   children: [
                     const _Header(
-                      title: 'أهلاً بك 🎆',
+                      title: 'أهلاً بك',
                       subtitle: 'أنشئ حسابك وابدأ رحلة رمضان',
                     ),
                     const SizedBox(height: 18),
@@ -118,7 +117,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           setState(() => _obscurePass = !_obscurePass),
                     ),
                     const SizedBox(height: 14),
-
                     _PasswordField(
                       controller: _confirm,
                       label: 'تأكيد كلمة المرور',
@@ -134,15 +132,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       },
                     ),
                     const SizedBox(height: 18),
-
                     _PrimaryButton(
                       text: 'إنشاء حساب',
                       loading: _loading,
                       onPressed: _loading ? null : _signUp,
                     ),
-
                     const SizedBox(height: 10),
-
                     _FooterLink(
                       text: 'لديك حساب؟',
                       linkText: 'تسجيل الدخول',
@@ -159,10 +154,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 }
-
-/// =======================
-/// Widgets (same file)
-/// =======================
 
 class _Header extends StatelessWidget {
   final String title;
@@ -253,8 +244,7 @@ class _PasswordField extends StatelessWidget {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       ),
       validator:
-          validator ??
-          (value) {
+          validator ?? (value) {
             final v = value ?? '';
             if (v.isEmpty) return 'يرجى إدخال كلمة المرور';
             if (v.length < 6) return 'يجب أن تكون كلمة المرور 6 أحرف أو أكثر';

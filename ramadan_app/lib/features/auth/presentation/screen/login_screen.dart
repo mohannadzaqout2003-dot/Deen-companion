@@ -24,39 +24,40 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         backgroundColor: Colors.blue.shade800,
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.0),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _welcomeText(),
-              SizedBox(height: 20),
-              _emailField(controller: _emailController),
-              SizedBox(height: 20),
-              _passwordField(controller: _passwordController),
-              SizedBox(height: 20),
-              _loginButton(
-                onPressed: () async {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    await signInWithEmailPassword(
-                      _emailController.text,
-                      _passwordController.text,
-                    );
-                  }
-                },
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/signup');
-                },
-                child: Text(
-                  "إنشاء حساب؟",
-                  style: TextStyle(color: Colors.black),
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/ramadan_lantern.jpg'),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(height: 100),
+                _emailField(controller: _emailController),
+                SizedBox(height: 20),
+                _passwordField(controller: _passwordController),
+                SizedBox(height: 30),
+                _loginButton(
+                  onPressed: () async {
+                    if (_formKey.currentState?.validate() ?? false) {
+                      await signInWithEmailPassword(
+                        _emailController.text,
+                        _passwordController.text,
+                      );
+                    }
+                  },
                 ),
-              ),
-            ],
+                SizedBox(height: 20),
+                _signUpTextButton(),
+              ],
+            ),
           ),
         ),
       ),
@@ -68,20 +69,41 @@ class _LoginScreenState extends State<LoginScreen> {
       UserCredential userCredential = await FirebaseAuth.instance
           .signInWithEmailAndPassword(email: email, password: password);
       Navigator.pushReplacementNamed(context, '/home');
+    } on FirebaseAuthException catch (e) {
+      // عرض إشعار للمستخدم إذا كان البريد الإلكتروني أو كلمة المرور غير صحيحة
+      if (e.code == 'user-not-found') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'البريد الإلكتروني غير مسجل.',
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red.shade800,
+          ),
+        );
+      } else if (e.code == 'wrong-password') {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'كلمة المرور غير صحيحة.',
+              style: TextStyle(color: Colors.white),
+            ),
+            backgroundColor: Colors.red.shade800,
+          ),
+        );
+      }
     } catch (e) {
-      print("Error: $e");
+      // عرض إشعار للمستخدم إذا كان هناك خطأ غير معروف
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'حدث خطأ غير معروف. حاول مرة أخرى.',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.red.shade800,
+        ),
+      );
     }
-  }
-
-  Widget _welcomeText() {
-    return Text(
-      "رمضان كريم 🎆",
-      style: TextStyle(
-        fontSize: 36,
-        color: Colors.amber,
-        fontWeight: FontWeight.bold,
-      ),
-    );
   }
 
   Widget _emailField({required TextEditingController controller}) {
@@ -89,8 +111,13 @@ class _LoginScreenState extends State<LoginScreen> {
       controller: controller,
       decoration: InputDecoration(
         labelText: 'البريد الإلكتروني',
-        prefixIcon: Icon(Icons.email),
-        border: OutlineInputBorder(),
+        prefixIcon: Icon(Icons.email, color: Colors.blue.shade800),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.blue.shade800),
+        ),
+        filled: true,
+        fillColor: Colors.white.withOpacity(0.8),
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
@@ -112,8 +139,13 @@ class _LoginScreenState extends State<LoginScreen> {
       obscureText: true,
       decoration: InputDecoration(
         labelText: 'كلمة المرور',
-        prefixIcon: Icon(Icons.lock),
-        border: OutlineInputBorder(),
+        prefixIcon: Icon(Icons.lock, color: Colors.blue.shade800),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: Colors.blue.shade800),
+        ),
+        filled: true,
+        fillColor: Colors.white.withOpacity(0.8),
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
@@ -133,14 +165,33 @@ class _LoginScreenState extends State<LoginScreen> {
       style: ElevatedButton.styleFrom(
         minimumSize: Size(double.infinity, 50),
         backgroundColor: Colors.blue.shade800,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12), // الزوايا المدورة
+        ),
+        elevation: 5, // ظل خفيف لإبراز الزر
       ),
       child: Text(
-        textAlign: TextAlign.center,
         'تسجيل الدخول',
         style: TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
-          fontSize: 20,
+          fontSize: 18,
+        ),
+      ),
+    );
+  }
+
+  Widget _signUpTextButton() {
+    return TextButton(
+      onPressed: () {
+        Navigator.pushReplacementNamed(context, '/signup');
+      },
+      child: Text(
+        "إنشاء حساب؟",
+        style: TextStyle(
+          color: Colors.blue.shade800,
+          fontWeight: FontWeight.bold,
+          fontSize: 16,
         ),
       ),
     );
